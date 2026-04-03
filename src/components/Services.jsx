@@ -3,39 +3,39 @@ import { motion } from 'framer-motion';
 const Services = () => {
   const services = [
     {
-      title: 'Social Media Strategy',
-      desc: 'Comprehensive strategies tailored to your brand goals and target audience.',
-      icon: '📊',
+      title: 'Social Media Management',
+      desc: 'Instagram, Facebook, Twitter, LinkedIn, TikTok - full management and content calendar execution.',
+      icon: '📱',
       gradient: 'from-blue-600 to-blue-400'
     },
     {
-      title: 'Content Creation',
-      desc: 'Engaging posts, stories, and campaigns that drive engagement and conversions.',
-      icon: '🎨',
+      title: 'Video Production & Editing',
+      desc: 'Cinematography, video editing, reels, shorts - high-quality visual content creation.',
+      icon: '🎬',
       gradient: 'from-purple-600 to-purple-400'
     },
     {
-      title: 'Advertisement Campaigns',
-      desc: 'Targeted ad campaigns across platforms for maximum ROI.',
-      icon: '📢',
+      title: 'Content Strategy & Creation',
+      desc: 'Compelling copywriting, graphics design, and content calendars aligned with brand goals.',
+      icon: '✍️',
       gradient: 'from-pink-600 to-pink-400'
     },
     {
-      title: 'Community Management',
-      desc: 'Building and nurturing online communities around your brand.',
-      icon: '👥',
+      title: 'Paid Advertising & Campaigns',
+      desc: 'Meta Ads, Google Ads, LinkedIn Ads - targeted campaigns with ROI optimization.',
+      icon: '📊',
       gradient: 'from-green-600 to-green-400'
     },
     {
-      title: 'Analytics & Reporting',
-      desc: 'Detailed insights and reports to track performance and growth.',
-      icon: '📈',
+      title: 'E-Commerce Management',
+      desc: 'Website management, social selling, and logistics - end-to-end e-commerce operations.',
+      icon: '🛍️',
       gradient: 'from-orange-600 to-orange-400'
     },
     {
-      title: 'Influencer Partnerships',
-      desc: 'Connecting brands with relevant influencers for authentic promotion.',
-      icon: '🤝',
+      title: 'Brand Storytelling',
+      desc: 'Authentic narrative building and strategic communication for brand positioning.',
+      icon: '📖',
       gradient: 'from-red-600 to-red-400'
     }
   ];
@@ -57,22 +57,22 @@ const Services = () => {
   };
 
   return (
-    <section id="services" className="py-32 bg-gradient-to-b from-gray-50 to-white relative overflow-hidden">
+    <section id="services" className="py-16 md:py-32 bg-gradient-to-b from-slate-900 via-purple-900 to-slate-900 relative overflow-hidden">
       {/* Background decorations */}
-      <div className="absolute top-20 left-10 w-72 h-72 bg-blue-200/20 rounded-full blur-3xl"></div>
-      <div className="absolute bottom-20 right-10 w-72 h-72 bg-purple-200/20 rounded-full blur-3xl"></div>
+      <div className="absolute top-10 md:top-20 left-0 md:left-10 w-72 md:w-96 h-72 md:h-96 bg-blue-500/20 rounded-full blur-3xl"></div>
+      <div className="absolute bottom-10 md:bottom-20 right-0 md:right-10 w-72 md:w-96 h-72 md:h-96 bg-pink-500/20 rounded-full blur-3xl"></div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
           viewport={{ once: true }}
-          className="text-center mb-20"
+          className="text-center mb-12 md:mb-20"
         >
-          <h2 className="text-5xl font-bold text-gray-900 mb-6">My Services</h2>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
-            Professional social media management and advertisement services to elevate your brand presence and achieve your goals.
+          <h2 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-400 bg-clip-text text-transparent mb-4 md:mb-6">My Services</h2>
+          <p className="text-base md:text-lg lg:text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
+            Comprehensive digital marketing and content creation services designed to elevate your brand, engage your audience, and drive measurable results.
           </p>
         </motion.div>
         <motion.div
@@ -80,31 +80,27 @@ const Services = () => {
           initial="hidden"
           whileInView="show"
           viewport={{ once: true }}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8"
         >
           {services.map((service) => (
             <motion.div
               key={service.title}
               variants={itemVariants}
-              whileHover={{ y: -15, boxShadow: '0 30px 60px rgba(0,0,0,0.15)' }}
-              className="group relative bg-white p-8 rounded-2xl border border-gray-200 overflow-hidden transition-all cursor-pointer"
+              whileHover={{ y: -15, boxShadow: '0 30px 60px rgba(59, 130, 246, 0.3)' }}
+              className="group relative bg-gradient-to-br from-slate-800 to-slate-800/50 p-6 md:p-8 rounded-2xl border border-cyan-400/40 hover:border-cyan-300 overflow-hidden transition-all cursor-pointer backdrop-blur-sm"
             >
               {/* Gradient background on hover */}
-              <div className={`absolute inset-0 bg-gradient-to-br ${service.gradient} opacity-0 group-hover:opacity-5 transition-opacity duration-300`}></div>
+              <div className={`absolute inset-0 bg-gradient-to-br ${service.gradient} opacity-0 group-hover:opacity-15 transition-opacity duration-300`}></div>
 
               <motion.div
                 whileHover={{ scale: 1.2, rotate: 10 }}
-                className="relative z-10 text-6xl mb-4 inline-block"
+                className="relative z-10 text-5xl md:text-6xl mb-4 inline-block"
               >
                 {service.icon}
               </motion.div>
 
-              <h3 className="text-2xl font-bold text-gray-900 mb-3 group-hover:bg-gradient-to-r group-hover:from-blue-600 group-hover:to-purple-600 group-hover:bg-clip-text group-hover:text-transparent transition-all">
-                {service.title}
-              </h3>
-              <p className="text-gray-600 leading-relaxed group-hover:text-gray-700 transition-colors">
-                {service.desc}
-              </p>
+              <h3 className="relative z-10 text-lg md:text-2xl font-bold text-white mb-3 group-hover:text-cyan-300 transition-colors">{service.title}</h3>
+              <p className="relative z-10 text-gray-300 leading-relaxed text-sm md:text-base">{service.desc}</p>
 
               {/* Bottom accent bar */}
               <div className={`absolute bottom-0 left-0 h-1 w-0 bg-gradient-to-r ${service.gradient} group-hover:w-full transition-all duration-500`}></div>
