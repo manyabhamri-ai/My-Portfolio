@@ -3,6 +3,13 @@ import { Suspense, lazy } from 'react';
 
 const ThreeDScene = lazy(() => import('./ThreeDScene'));
 
+const LoadingSpinner = () => (
+  <div className="text-center flex flex-col items-center justify-center h-full">
+    <div className="animate-spin rounded-full h-12 w-12 border-4 border-cyan-400/30 border-t-cyan-400 mb-4"></div>
+    <p className="text-gray-400 text-sm">Loading 3D...</p>
+  </div>
+);
+
 const Hero = () => {
   return (
     <section id="home" className="min-h-screen flex items-center justify-center bg-gradient-to-br from-indigo-950 via-purple-900 to-slate-900 relative overflow-hidden pt-24 md:pt-28 pb-12">
@@ -65,8 +72,8 @@ const Hero = () => {
             className="relative h-64 sm:h-80 md:h-96 lg:h-full min-h-64 w-full"
           >
             <div className="absolute inset-0 bg-gradient-to-br from-cyan-600/30 to-purple-600/30 rounded-2xl blur-xl"></div>
-            <div className="relative h-full bg-gradient-to-br from-cyan-500/15 to-purple-500/15 border-2 border-cyan-400/30 rounded-2xl flex items-center justify-center backdrop-blur-md">
-              <Suspense fallback={<div className="text-white text-lg md:text-2xl font-semibold">Loading...</div>}>
+            <div className="relative h-full bg-gradient-to-br from-cyan-500/15 to-purple-500/15 border-2 border-cyan-400/30 rounded-2xl flex items-center justify-center backdrop-blur-md overflow-hidden">
+              <Suspense fallback={<LoadingSpinner />}>
                 <ThreeDScene />
               </Suspense>
             </div>
